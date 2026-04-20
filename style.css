@@ -1,0 +1,391 @@
+/* ================== Reset & Font ================== */
+*{
+  margin: 0;
+  padding: 0;
+  font-family: "Tajawal", sans-serif;
+ /* -webkit-tap-highlight-color: transparent;*/
+  box-sizing: border-box; /* أضف هذا لتحسين حساب الأحجام */
+}
+
+.tajawal-medium {
+  font-family: "Tajawal", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.michroma-regular {
+  font-family: "Michroma", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+html {
+  height: 100%;
+}
+
+body {
+  background: #FDFAF0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /*تثبيت التذييل في الأسفل*/
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  padding-top: 80px; /* هذا يخلق مسافة للهيدر المثبت */
+}
+
+/* ================== Header ================== */
+.logoLink {
+  font-size: 47px;
+  text-decoration: none;
+  color: #FDFAF0;
+  font-family: "Michroma", sans-serif;
+  text-decoration: none !important;
+}
+
+/* ================== Header ================== */
+header{
+  position: fixed;
+  top: 0;
+  left: 0; /* أضف هذا */
+  width: 100%;
+  height: 80px;
+  background:#050A30;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ================== Sections ================== */
+section {
+  padding: 40px 80px;
+  margin: 0;
+}
+
+/* العبارة الشهيرة */
+.text-talaq {
+  text-align: center;
+  color: #000000;
+  padding: 20px 0; /* أضف مسافة داخلية */
+}
+
+h2 {
+    color: #8D77AB;
+}
+
+.spanTajawal {
+  font-family: "Tajawal", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+.spanMichroma {
+  font-family: "Michroma", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+/* ================== Navigation ================== */
+nav {
+  display: flex;
+  padding: 2% 6%;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%; /* اجعل الـ nav يأخذ كامل ارتفاع الهيدر */
+}
+
+.nav-links {
+  flex: unset;
+  text-align: right;
+}
+
+.nav-links ul li {
+  list-style: none;
+  display: inline-block; /* سطح المكتب */
+  padding: 8px 12px;
+  position: relative;
+}
+
+.nav-links ul li a {
+  color: #FDFAF0;
+  text-decoration: none;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.nav-links ul li::after {
+  content: '';
+  width: 0%;
+  height: 2px;
+  background: #FDFAF0;
+  display: block;
+  margin: auto;
+}
+
+.nav-links ul li:hover::after {
+  width: 100%;
+}
+
+/* القائمة المنسدلة */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #050A30;
+  min-width: 180px;
+  text-align: right;
+  z-index: 1000;
+}
+
+.dropdown-menu li {
+  display: block;
+  padding: 10px;
+}
+
+.dropdown-menu li a {
+  color: #FDFAF0;
+  display: block;
+}
+
+/* سطح المكتب - تمرير الماوس */
+@media (min-width: 769px) {
+  .dropdown:hover .dropdown-menu {
+    display: block;
+  }
+
+  .dropdown-toggle {
+    display: none;
+  }
+}
+
+/* ================== القائمة للجوال ================== */
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  color: #FDFAF0;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    background: #050A30;
+    height: 100vh;
+    width: 250px;
+    top: 0;
+    right: -250px;
+    text-align: right;
+    z-index: 2000;
+    transition: 0.3s;
+    padding-top: 60px;
+  }
+
+  .nav-links ul li {
+    display: block;
+    padding: 15px;
+  }
+
+  /* القائمة المنسدلة للجوال */
+  .dropdown-menu {
+    display: block;      /* دائماً موجود للـ JS */
+    max-height: 0;       /* مغلقة بشكل افتراضي */
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    position: static;
+    background: #050A30;
+    padding: 0;
+    margin: 0;
+  }
+
+  .dropdown-menu.active {
+    max-height: 500px;   /* مفتوحة عندما يكون active */
+  }
+
+  .dropdown-toggle {
+    display: inline-block;    /* تأكد أنه يظهر */
+    color: #FDFAF0;           /* لون فاتح وواضح على الخلفية الداكنة */
+    font-size: 35px;           /* حجم مناسب */
+    cursor: pointer;           /* يغير شكل الماوس عند المرور */
+    margin-right: 16px;        /* مسافة خارجية من الجهة اليمين */        
+    user-select: none;         /* يمنع تحديد النص */
+  }
+
+  .dropdown-toggle:hover {
+    opacity: 0.7;
+  }
+  
+  /* تعديل المسافات الداخلية للأقسام في الجوال */
+  section {
+    padding: 20px 20px;
+  }
+}
+
+/* ================== الصور ================== */
+.items {
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden; /* منع التمرير الأفقي */
+}
+
+.frame {
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 30px;
+  max-width: 100%; /* منع التجاوز */
+}
+
+.img {
+  width: 16rem;
+  height: 22rem;
+  object-fit: cover;
+}
+
+.con, .cont {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap; /* السماح بالتفاف العناصر في الشاشات الصغيرة */
+}
+
+@media (max-width: 768px) {
+  .con, .cont {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .img {
+    width: 100%; /* جعل الصور متجاوبة */
+    max-width: 16rem;
+    height: auto;
+    min-height: 22rem;
+  }
+}
+
+/* ================== معلومات التواصل ================== */
+.contact-info { /* الحاوية */
+  display: flex;    /* العناصر جنب بعض */
+  justify-content: space-between;    /* توزيع المسافات */
+  gap: 2rem;    /* مسافة بين العناصر (32px) */
+  background: #fff;    /* لون الخلفية */
+  padding: 2rem;    /* مسافة داخلية */
+  border-radius: 12px;    /* حواف دائرية */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);    /* ظل خفيف */
+}
+
+.contact-right,.contact-left {
+  flex: 1;    /* تقسيم اليمين واليسار بالتساوي */
+}
+
+.contact-left { /* قسم اليسار */
+  text-align: center;    /* توسيط المحتوى */
+}
+
+.contact-left a { /* إزالة الخط تحت الأيقونات */
+  display: inline-block;
+  text-decoration: none !important;
+}
+
+.contact-left img {
+  width: 135px;    /* حجم الصورة */
+  margin: 10px;    /* المسافة بين الصور */
+  transition: 0.3s;    /* حركة ناعمة */
+}
+
+.contact-left img:hover {
+  transform: scale(1.1);    /* تكبير الصورة عند المرور */
+}
+
+.contact-right { /* قسم اليمين */
+  border-left: 2px solid #a1a1a1;    /* الخط الفاصل */
+  padding-left: 1.5rem;    /* مسافة داخلية من اليسار */
+}
+
+::selection { /* منع تحديد النص */
+  background: transparent;
+}
+
+.contact-info a {
+  font-weight: 400;
+}
+
+.item {
+  margin-bottom: 15px;
+}
+
+.item span {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.contact-right a {
+  line-height: 2;
+}
+
+.contact-right a,
+.contact-right a:visited,
+.contact-right a:hover,
+.contact-right a:active,
+.contact-right a:focus {
+  text-decoration: none !important;
+  border: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.contact-info a { /* الروابط */
+  overflow-wrap: break-word;    /* كسر الرابط الطويل */
+  color: #555;    /* لون النصوص */
+  font-weight: bold;    /* نص عريض */
+  text-decoration: none !important;    /* إزالة الخط */
+}
+
+.contact-info a:not(:has(img)) {
+  border-bottom: 1px solid rgba(0,0,0,0.2);
+  padding-bottom: 2px;
+}
+
+.contact-info a:hover {
+  color: #f44295;    /* تغيير اللون عند المرور */
+  text-decoration: none !important;
+}
+
+/* تواصل - شاشات الجوال */
+@media (max-width: 768px) {
+  .contact-info {
+    flex-direction: column;    /* العناصر فوق بعض */
+  }
+  .contact-right {
+    border-left: none;    /* إزالة الخط الجانبي */
+    border-bottom: 2px solid #a1a1a1;    /* خط أفقي */
+    padding-left: 0;
+    padding-bottom: 1rem;
+  }
+  .contact-left {
+    margin-top: 1rem;
+    text-decoration: none;
+  }
+}
+
+/* ================== التذييل (Footer) ================== */
+
+footer {
+  background: #050A30;
+  color: #fff;
+  text-align: center;
+  margin-top: auto;
+  width: 100%; /* ضمان العرض الكامل */
+}
